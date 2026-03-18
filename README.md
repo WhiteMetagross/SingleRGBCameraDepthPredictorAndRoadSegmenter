@@ -10,7 +10,7 @@
 ## Scope And Objectives:
 1. This repository version is specifically scoped to the Single RGB Camera Depth Predictor using the Depth Anything V2 model architecture.
 2. The repository includes the road segmentation component based on YOLOPV2 inference.
-3. The current commit intentionally excludes YOLO 3D module files to maintain repository scope and clarity.
+3. The repository scope is intentionally focused on depth prediction and road segmentation integration workflows.
 4. The included pipeline is focused on practical inference execution and professional visualization for autonomous driving scene understanding.
 5. The target use case is real time or batch processing of driving footage from forward facing vehicle mounted cameras.
 
@@ -86,6 +86,8 @@
 6. Adjust command line parameters and rerun if tuning depth heatmap granularity or detection sensitivity is desired.
 
 ## Included Example Video:
+![Main Road Visualization Preview](MainRoad_visualization_preview.jpg)
+
 1. An example output video is included in the repository at MainRoad_visualization.mp4.
 2. This video demonstrates the complete pipeline output including depth visualization, road segmentation, and vehicle detection.
 3. The video file has been compressed to 5.94 MB for repository inclusion while maintaining visual quality.
