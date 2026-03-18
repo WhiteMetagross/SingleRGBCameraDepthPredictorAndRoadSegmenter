@@ -1,5 +1,17 @@
 # Installation And Setup:
 
+## Repository Cloning With Submodule Dependencies:
+1. This repository includes three external GitHub repositories linked as git submodules for dependency management.
+2. The RoadSegmenter submodule points to https://github.com/RedZapdos123/Indian_Road_Segmenter for road segmentation functionality.
+3. The SingleRGBCameraDepthPredictor submodule points to https://github.com/WhiteMetagross/SingleRGBCameraDepthPredictor for depth estimation wrapper and vehicle detection.
+4. The Depth-Anything-V2 submodule points to https://github.com/DepthAnything/Depth-Anything-V2.git for the monocular depth foundation model.
+5. To clone this repository with all submodules initialized, execute git clone --recursive https://github.com/WhiteMetagross/SingleRGBCameraDepthPredictorAndRoadSegmenter.git.
+6. If you have already cloned without submodules, initialize them with git submodule update --init --recursive from the repository root.
+7. To update all submodules to their latest commits, execute git submodule update --remote from the repository root.
+8. Each submodule is tracked on the main branch of its respective upstream repository.
+9. Submodule commits are pinned to specific versions in the parent repository .gitmodules file to ensure reproducibility.
+10. Ensure sufficient disk space for all three repositories combined, approximately 2 to 3 GB including dependencies.
+
 ## System Level Prerequisites:
 1. Install Python 3.10 or newer from the official python.org distribution ensuring Python is added to system PATH.
 2. Install Git for version control operations by downloading from git-scm.com and adding to system PATH.
@@ -28,10 +40,12 @@
 7. Verify all packages installed correctly by running python -m pip list and confirming versions.
 
 ## Modular Requirements Files Installation:
-1. If RoadSegmenter requirements are available, install them using python -m pip install -r RoadSegmenter/requirements.txt.
-2. If SingleRGBCameraDepthPredictor requirements are available, install them using python -m pip install -r SingleRGBCameraDepthPredictor/requirements.txt.
-3. If Depth-Anything-V2 requirements are available, install them using python -m pip install -r YOLO-3D/Depth-Anything-V2/requirements.txt.
-4. Ensure no conflicting package versions are introduced by reviewing pip output for warnings.
+1. If RoadSegmenter requirements are available, install them using python -m pip install -r RoadSegmenter/requirements.txt to pull in road segmentation dependencies.
+2. If SingleRGBCameraDepthPredictor requirements are available, install them using python -m pip install -r SingleRGBCameraDepthPredictor/requirements.txt to pull in detection and depth wrapper dependencies.
+3. If Depth-Anything-V2 requirements are available, install them using python -m pip install -r Depth-Anything-V2/requirements.txt to pull in vision transformer and model dependencies.
+4. Install requirements in the order listed above to ensure dependency resolution correctness and identify conflicts early.
+5. Ensure no conflicting package versions are introduced by reviewing pip output for warnings and resolving any version constraint violations.
+6. If pip conflicts are detected, consider creating a unified requirements.txt file that pins compatible versions across all three submodules.
 
 ## Verification Of Key Dependencies:
 1. Test PyTorch installation with python -c "import torch; print(torch.cuda.is_available())" to confirm CUDA capability.
@@ -115,10 +129,25 @@ python extract_frame.py --video .\input.mp4 --time 12.5 --output .\frame_12s.jpg
 6. If pip install fails with permission errors, ensure virtual environment is activated before retrying.
 
 ## Reproducibility And Deployment Best Practices:
-1. Pin all package versions in a requirements.txt file using pip freeze > requirements.txt.
-2. Store model checkpoint files with versioned naming conventions like yolopv2_v2.pt.
-3. Record command line arguments and parameters used for each generated output artifact.
-4. Document the Python version, CUDA version, and GPU model used during execution.
-5. Create deployment specific requirements files that specify exact versions for production environments.
-6. Test each deployment environment with a small test video before full production execution.
-7. Maintain separate environment configurations for development, testing, and production deployment stages.
+1. Pin all package versions in a requirements.txt file using pip freeze > requirements.txt to capture environment state.
+2. Commit the exact submodule commit hashes by running git submodule add and git commit to lock dependency versions.
+3. Store model checkpoint files with versioned naming conventions like yolopv2_v2.pt for easy version tracking.
+4. Record command line arguments and parameters used for each generated output artifact in metadata files.
+5. Document the Python version, CUDA version, and GPU model used during execution for reproducibility.
+6. Document the specific submodule commits used by running git log --oneline and git submodule status.
+7. Create deployment specific requirements files that specify exact versions for production environments.
+8. Test each deployment environment with a small test video before full production execution.
+9. Maintain separate environment configurations for development, testing, and production deployment stages.
+10. Create archived snapshots of the complete repository including all submodules for long term archival.
+
+## Submodule Update And Maintenance:
+1. To check the current status of all submodules, execute git submodule status.
+2. To update a specific submodule to a newer upstream commit, navigate to the submodule directory and run git pull origin main.
+3. To update all submodules to their latest upstream commits, execute git submodule update --remote.
+4. After updating a submodule, commit the change to .gitmodules and the submodule reference using git add and git commit.
+5. Before updating submodules in production, thoroughly test the new versions in a development environment.
+6. If a submodule update breaks functionality, revert the commit with git revert and investigate the breaking change.
+7. Document all submodule updates in commit messages with information about what changed and why.
+8. Monitor the upstream repositories for security patches and compatibility updates.
+9. Subscribe to release notifications on the upstream repository GitHub pages for security alerts.
+10. Test the complete pipeline after any submodule update to ensure all three dependencies still work together correctly.

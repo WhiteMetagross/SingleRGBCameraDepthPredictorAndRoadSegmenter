@@ -14,6 +14,18 @@
 4. The included pipeline is focused on practical inference execution and professional visualization for autonomous driving scene understanding.
 5. The target use case is real time or batch processing of driving footage from forward facing vehicle mounted cameras.
 
+## External Dependencies As Git Submodules:
+1. This repository integrates three external GitHub repositories as git submodules for modular dependency management.
+2. The RoadSegmenter submodule is linked from https://github.com/RedZapdos123/Indian_Road_Segmenter and provides YOLOPV2 based road segmentation inference.
+3. The SingleRGBCameraDepthPredictor submodule is linked from https://github.com/WhiteMetagross/SingleRGBCameraDepthPredictor and provides unified wrapper classes for depth and detection models.
+4. The Depth-Anything-V2 submodule is linked from https://github.com/DepthAnything/Depth-Anything-V2.git and provides the core vision transformer based monocular depth estimation model.
+5. To clone this repository with all submodules fully initialized, use git clone --recursive followed by the repository URL.
+6. To update existing clones with submodules, run git submodule update --init --recursive from the repository root directory.
+7. To check the current status and commit hashes of all submodules, run git submodule status.
+8. Each submodule is pinned to a specific commit hash in the .gitmodules file to ensure reproducibility across environments.
+9. Submodule dependencies can be updated independently while maintaining version control through git commits.
+10. Submodule setup is fully described in the Cloning With Submodules section of InstallationAndSetup.md.
+
 ## Core Technical Capabilities:
 1. Monocular depth estimation using the Depth Anything V2 foundation model with three backbone options: VITS for lightweight deployments, VITB for balanced performance, and VITL for maximum accuracy.
 2. Road drivable area segmentation overlay using YOLOPV2 segmentation network output with configurable opacity blending.

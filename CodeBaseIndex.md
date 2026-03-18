@@ -1,5 +1,52 @@
 # Code Base Index:
 
+## External Repository Dependencies As Git Submodules:
+1. RoadSegmenter Submodule.
+Repository Source.
+Linked from https://github.com/RedZapdos123/Indian_Road_Segmenter.
+Path Location.
+Checked out to RoadSegmenter/ directory at repository root level.
+Primary Exports.
+Provides RoadSegmenter.utils.utils module with utility functions for device selection, image loading, and road mask extraction from YOLOPV2 segmentation inference.
+Key Functions.
+Exports time_synchronized for performance profiling, select_device for GPU CPU management, LoadImages for video frame loading, and driving_area_mask for road mask generation.
+Integration Point.
+Imported at module startup by DepthPredictionsAndRoadSegmentationsVisualization.py for road segmentation inference and utility functions.
+Maintenance.
+Submodule commit is pinned in .gitmodules file and can be updated with git submodule update --remote followed by a git commit.
+
+2. SingleRGBCameraDepthPredictor Submodule.
+Repository Source.
+Linked from https://github.com/WhiteMetagross/SingleRGBCameraDepthPredictor.
+Path Location.
+Checked out to SingleRGBCameraDepthPredictor/ directory at repository root level.
+Primary Exports.
+Provides SingleRGBCameraDepthPredictor.models.depth_estimator.DepthEstimator class and SingleRGBCameraDepthPredictor.models.yolo_detector.YOLODetector class.
+DepthEstimator Class.
+Wraps Depth Anything V2 model inference with support for VITS, VITB, and VITL backbone variants and GPU CPU device selection.
+YOLODetector Class.
+Wraps YOLO11 vehicle detection inference with configurable confidence and IOU thresholds specific to the IDDD driving dataset.
+Integration Point.
+Imported at module startup by DepthPredictionsAndRoadSegmentationsVisualization.py for depth and vehicle detection inference execution.
+Maintenance.
+Submodule commit is pinned in .gitmodules file and can be updated with git submodule update --remote followed by a git commit.
+
+3. Depth-Anything-V2 Submodule.
+Repository Source.
+Linked from https://github.com/DepthAnything/Depth-Anything-V2.git.
+Path Location.
+Checked out to Depth-Anything-V2/ directory at repository root level.
+Primary Exports.
+Provides the core Depth Anything V2 vision transformer based monocular depth estimation model and inference utilities.
+Model Variants.
+Supports three model sizes: depth_anything_v2_vits.pth for fast inference, depth_anything_v2_vitb.pth for balanced performance, and depth_anything_v2_vitl.pth for maximum accuracy.
+Model Checkpoints.
+Model parameter files are downloaded automatically on first inference to the .venv/lib/site-packages/depth_anything_v2 directory or a configured cache location.
+Integration Point.
+Used indirectly through SingleRGBCameraDepthPredictor.models.depth_estimator.DepthEstimator class which internally loads and initializes the selected model variant.
+Maintenance.
+Submodule commit is pinned in .gitmodules file and can be updated with git submodule update --remote followed by a git commit.
+
 ## Repository Root Entry Point Scripts:
 1. DepthPredictionsAndRoadSegmentationsVisualization.py.
 Purpose.

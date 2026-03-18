@@ -1,0 +1,12 @@
+[submodule "RoadSegmenter"]
+	path = RoadSegmenter
+	url = https://github.com/RedZapdos123/Indian_Road_Segmenter
+	branch = main
+[submodule "SingleRGBCameraDepthPredictor"]
+	path = SingleRGBCameraDepthPredictor
+	url = https://github.com/WhiteMetagross/SingleRGBCameraDepthPredictor
+	branch = main
+[submodule "Depth-Anything-V2"]
+	path = Depth-Anything-V2
+	url = https://github.com/DepthAnything/Depth-Anything-V2.git
+	branch = main
