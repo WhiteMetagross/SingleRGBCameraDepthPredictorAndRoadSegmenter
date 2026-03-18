@@ -1,5 +1,8 @@
 # Single RGB Camera Depth Predictor And Road Segmenter:
 
+## Author:
+1. Mridankan Mandal.
+
 ## Project Overview:
 1. This project provides a unified video processing pipeline combining monocular depth prediction, road segmentation, and vehicle detection in a single integrated visualization output.
 2. The implementation is engineered for processing driving videos captured with a single RGB camera source.
@@ -56,7 +59,7 @@
 
 ## Input And Output Specifications:
 1. Input accepts any video file format supported by OpenCV including MP4, AVI, MOV, and MKV container formats.
-2. Input must contain a valid video stream with standard video codec support via ffmpeg or DirectShow backends.
+2. Input must contain a valid video stream with standard video codec support through ffmpeg or DirectShow backends.
 3. Output is generated as an MP4 video file in the path specified by the output argument with MP4v codec encoding.
 4. Output video dimensions match the input video dimensions to preserve aspect ratio.
 5. Output video frame rate is extracted from input metadata or defaults to 30 frames per second if unavailable.
@@ -64,16 +67,16 @@
 
 ## Runtime Hardware Requirements:
 1. Python 3.10 or newer is recommended for compatibility with current PyTorch and ultralytics versions.
-2. A CUDA capable NVIDIA GPU with minimum 6 GB VRAM is recommended for real time processing performance.
+2. The documented and validated GPU setup is NVIDIA RTX 4060 with 8 GB VRAM.
 3. For GPU execution, CUDA 11.8 or newer and cuDNN 8.6 or newer must be installed and properly configured.
 4. CPU only execution is fully supported with reduced throughput approximately 0.5 to 2 frames per second depending on model selection.
 5. Minimum 8 GB system RAM is required for model loading and frame buffering during execution.
 6. Sufficient disk space for output video is required, approximately 50 MB per minute of 1080p output video.
 
 ## Performance Characteristics:
-1. GPU based inference with VITB depth model processes approximately 5 to 8 frames per second on RTX 3090 hardware.
-2. VITS depth model variant provides approximately 10 to 12 frames per second throughput on the same GPU.
-3. VITL depth model variant processes approximately 3 to 5 frames per second due to larger model size.
+1. GPU based inference with VITB depth model processes approximately 5 to 8 frames per second on NVIDIA RTX 4060 with 8 GB VRAM.
+2. VITS depth model variant provides approximately 10 to 12 frames per second throughput on NVIDIA RTX 4060 with 8 GB VRAM.
+3. VITL depth model variant processes approximately 3 to 5 frames per second on NVIDIA RTX 4060 with 8 GB VRAM due to larger model size.
 4. CPU only execution processes approximately 0.5 to 1 frame per second on modern desktop CPUs.
 5. Full inference time is dominated by vehicle detection and depth estimation tasks in roughly equal proportions.
 
@@ -108,7 +111,7 @@
 6. Class labels are displayed above each detection box with white text on a semi transparent dark background.
 
 ## Documentation Index:
-1. InstallationAndSetup.md contains comprehensive environment setup instructions, dependency installation procedures, and detailed run command examples.
+1. InstallationAndSetup.md contains detailed environment setup instructions, dependency installation procedures, and detailed run command examples.
 2. CodeBaseIndex.md contains a detailed function level map of scripts, external module dependencies, and runtime data flow architecture.
 3. This README.md provides project overview, technical capabilities, and usage guidelines.
 

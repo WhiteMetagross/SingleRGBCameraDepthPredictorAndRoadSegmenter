@@ -1,5 +1,8 @@
 # Installation And Setup:
 
+## Author:
+1. Mridankan Mandal.
+
 ## Repository Cloning With Submodule Dependencies:
 1. This repository includes three external GitHub repositories linked as git submodules for dependency management.
 2. The RoadSegmenter submodule points to https://github.com/RedZapdos123/Indian_Road_Segmenter for road segmentation functionality.
@@ -116,7 +119,7 @@ python extract_frame.py --video .\input.mp4 --time 12.5 --output .\frame_12s.jpg
 1. Confirm the input video file path is absolute or correctly relative from the working directory.
 2. Confirm all model weight files exist in their specified directories with correct names.
 3. Confirm the output directory path exists and has write permissions.
-4. Confirm GPU memory capacity is sufficient by running nvidia-smi and checking available VRAM.
+4. Confirm GPU memory capacity is sufficient by running nvidia-smi and checking available 8 GB VRAM on NVIDIA RTX 4060.
 5. Confirm Python virtual environment is active before execution.
 6. Confirm no other GPU consuming processes are running that may cause out of memory errors.
 

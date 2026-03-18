@@ -1,7 +1,10 @@
 # Usage Guide:
 
+## Author:
+1. Mridankan Mandal.
+
 ## Overview Of Pipeline Execution:
-1. This document provides comprehensive usage examples and practical workflows for the Single RGB Camera Depth Predictor And Road Segmenter pipeline.
+1. This document provides detailed usage examples and practical workflows for the Single RGB Camera Depth Predictor And Road Segmenter pipeline.
 2. The pipeline supports single video processing, batch video processing, and frame extraction utilities.
 3. All execution examples assume the virtual environment is activated and dependencies are installed.
 4. GPU execution is recommended for production workloads while CPU execution is supported for testing.
@@ -36,7 +39,7 @@ Depth Model Variants:
 2. VITS processing speed: approximately 10 to 12 frames per second on modern GPUs.
 3. VITS is recommended for live video streaming and real time applications.
 4. VITB is the balanced variant providing good accuracy and reasonable throughput.
-5. VITB processing speed: approximately 5 to 8 frames per second on RTX 3090 hardware.
+5. VITB processing speed: approximately 5 to 8 frames per second on NVIDIA RTX 4060 with 8 GB VRAM.
 6. VITB is recommended for most standard use cases and offline processing.
 7. VITL is the largest variant optimized for maximum accuracy.
 8. VITL processing speed: approximately 3 to 5 frames per second on high end GPUs.
@@ -241,7 +244,7 @@ Real Time Processing From Webcam:
 4. Provides real time depth and detection visualization on webcam frames.
 
 Integration With External Systems:
-1. The visualization script can be called from external systems via subprocess or command line.
+1. The visualization script can be called from external systems through subprocess or command line.
 2. Integrate with autonomous driving systems by combining the output video with navigation logic.
 3. Chain multiple processing steps by using output from this pipeline as input to downstream tasks.
 4. Implement REST API endpoints that call the pipeline on demand for web based applications.

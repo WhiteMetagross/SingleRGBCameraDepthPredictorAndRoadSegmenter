@@ -1,5 +1,8 @@
 # Code Base Index:
 
+## Author:
+1. Mridankan Mandal.
+
 ## External Repository Dependencies As Git Submodules:
 1. RoadSegmenter Submodule.
 Repository Source.
@@ -188,7 +191,7 @@ Reads frame data at the target position with clamping to valid frame range and e
 Image Output.
 Writes frame data to output image file with automatic path generation if output not specified.
 Error Handling.
-Includes comprehensive error handling with descriptive messages for video loading, frame reading, and image writing failures.
+Includes detailed error handling with descriptive messages for video loading, frame reading, and image writing failures.
 Return Value.
 Returns exit code 0 on success or non zero exit code on any operational failure.
 
@@ -229,7 +232,7 @@ Instantiated once at startup and reused for each frame inference in the main pro
 ## Data Flow And Processing Pipeline Architecture:
 
 1. Initialization Phase.
-Device selection is performed with automatic CUDA detection or explicit user override via command line parameter.
+Device selection is performed with automatic CUDA detection or explicit user override through command line parameter.
 Model loading stage initializes all three neural networks with GPU or CPU device specification and optional half precision quantization.
 Video source validation confirms input video file exists and is readable by OpenCV.
 Output video writer is configured with codec settings and frame rate from input video metadata.
@@ -289,12 +292,12 @@ Submodule Compatibility:
 2. Depth-Anything-V2 requires timm and einops libraries for vision transformer operations.
 3. SingleRGBCameraDepthPredictor requires ultralytics framework for YOLO11 object detection.
 4. All submodules require OpenCV for image I O and processing operations.
-5. Ensure compatible versions are installed across all submodules via requirements.txt.
+5. Ensure compatible versions are installed across all submodules through requirements.txt.
 
 Import Path Dependencies:
 1. DepthPredictionsAndRoadSegmentationsVisualization.py adds root level paths to sys.path for submodule discovery.
-2. RoadSegmenter is imported via sys.path.insert(0, ...) to prioritize local submodule over installed package.
-3. SingleRGBCameraDepthPredictor is imported via sys.path.insert(0, ...) for consistent local resolution.
+2. RoadSegmenter is imported through sys.path.insert(0, ...) to prioritize local submodule over installed package.
+3. SingleRGBCameraDepthPredictor is imported through sys.path.insert(0, ...) for consistent local resolution.
 4. Modifying sys.path insertion order may cause import conflicts if multiple versions are installed.
 5. Ensure submodule directories are not moved or renamed after initial installation.
 
