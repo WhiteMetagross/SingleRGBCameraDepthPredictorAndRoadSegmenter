@@ -85,6 +85,18 @@
 5. Review the generated output MP4 file in any standard video player application.
 6. Adjust command line parameters and rerun if tuning depth heatmap granularity or detection sensitivity is desired.
 
+## Included Example Video:
+1. An example output video is included in the repository at MainRoad_visualization.mp4.
+2. This video demonstrates the complete pipeline output including depth visualization, road segmentation, and vehicle detection.
+3. The video file has been compressed to 5.94 MB for repository inclusion while maintaining visual quality.
+4. The example video shows real driving footage from a single RGB camera mounted on a vehicle.
+5. Use this example video as a reference for expected output quality and visualization style.
+6. Process the example video with default parameters to verify installation correctness.
+7. Command to process the example: python DepthPredictionsAndRoadSegmentationsVisualization.py --source MainRoad_visualization.mp4 --output my_test_output.mp4.
+8. Compare your generated output with the visualization style shown in the example video.
+9. Use the example video for performance benchmarking on your specific hardware configuration.
+10. Monitor the frames per second throughput when processing the example video to characterize your system.
+
 ## Output Quality And Visualization Details:
 1. Road segmentation overlay appears as a semi transparent red tint over detected drivable area regions.
 2. Depth visualization uses a Turbo color map with red indicating near distances and blue indicating far distances.

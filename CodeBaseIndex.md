@@ -275,6 +275,50 @@ Frame dimensions match video dimensions at extraction timestamp.
 Quality.
 JPG compression uses quality setting 95 by default for minimal quality loss.
 
+## Submodule Interaction And Dependency Management:
+
+Dependency Chain And Integration Order:
+1. RoadSegmenter provides utility infrastructure and road segmentation inference capabilities.
+2. Depth-Anything-V2 provides the core monocular depth estimation model implementation.
+3. SingleRGBCameraDepthPredictor wraps both RoadSegmenter utilities and Depth-Anything-V2 model.
+4. DepthPredictionsAndRoadSegmentationsVisualization.py orchestrates all submodules for end to end processing.
+5. The dependency chain ensures clear separation of concerns with SingleRGBCameraDepthPredictor as the integration layer.
+
+Submodule Compatibility:
+1. RoadSegmenter requires PyTorch and torchvision for GPU CPU device management.
+2. Depth-Anything-V2 requires timm and einops libraries for vision transformer operations.
+3. SingleRGBCameraDepthPredictor requires ultralytics framework for YOLO11 object detection.
+4. All submodules require OpenCV for image I O and processing operations.
+5. Ensure compatible versions are installed across all submodules via requirements.txt.
+
+Import Path Dependencies:
+1. DepthPredictionsAndRoadSegmentationsVisualization.py adds root level paths to sys.path for submodule discovery.
+2. RoadSegmenter is imported via sys.path.insert(0, ...) to prioritize local submodule over installed package.
+3. SingleRGBCameraDepthPredictor is imported via sys.path.insert(0, ...) for consistent local resolution.
+4. Modifying sys.path insertion order may cause import conflicts if multiple versions are installed.
+5. Ensure submodule directories are not moved or renamed after initial installation.
+
+Updating Submodules Safely:
+1. Before updating a submodule, verify current commit hash with git submodule status.
+2. Create a backup branch before updating: git checkout -b pre-update-backup.
+3. Update the specific submodule: git submodule update --remote --merge.
+4. Test the entire pipeline with a sample video to verify functionality.
+5. If issues arise, revert with git checkout and git submodule update to restore previous state.
+
+Handling Submodule Import Errors:
+1. If RoadSegmenter.utils.utils import fails, verify RoadSegmenter directory is populated with files.
+2. Run git submodule update --init --recursive to confirm submodule initialization.
+3. If SingleRGBCameraDepthPredictor imports fail, verify that directory contains models subdirectory.
+4. Check that PYTHONPATH includes the repository root directory if running from non root locations.
+5. Verify model object classes are exportable by running python -c "from SingleRGBCameraDepthPredictor.models.depth_estimator import DepthEstimator".
+
+Verifying Dependency Installation:
+1. Test RoadSegmenter import: python -c "from RoadSegmenter.utils.utils import select_device".
+2. Test SingleRGBCameraDepthPredictor import: python -c "from SingleRGBCameraDepthPredictor.models.depth_estimator import DepthEstimator".
+3. Test Depth-Anything-V2 availability: python -c "from Depth-Anything-V2.depth_anything_v2 import DepthAnythingV2".
+4. If any import fails, reinstall the problematic submodule package requirements.
+5. Verify all imports succeed before running the full visualization pipeline.
+
 ## Development And Maintenance Guidelines:
 
 1. Parameter Synchronization.

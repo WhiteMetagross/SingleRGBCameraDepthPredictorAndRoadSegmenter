@@ -151,3 +151,75 @@ python extract_frame.py --video .\input.mp4 --time 12.5 --output .\frame_12s.jpg
 8. Monitor the upstream repositories for security patches and compatibility updates.
 9. Subscribe to release notifications on the upstream repository GitHub pages for security alerts.
 10. Test the complete pipeline after any submodule update to ensure all three dependencies still work together correctly.
+
+## Detailed Submodule Configuration And Management:
+
+RoadSegmenter Submodule Details:
+1. GitHub URL: https://github.com/RedZapdos123/Indian_Road_Segmenter.
+2. Local path: RoadSegmenter/ directory at repository root.
+3. Functionality: Provides YOLOPV2 road segmentation inference and utility functions.
+4. Key exports: time_synchronized for profiling, select_device for GPU CPU management, LoadImages for frame loading, driving_area_mask for road mask extraction.
+5. Model weights location: Place yolopv2.pt at RoadSegmenter/data/weights/ directory.
+6. Integration: Imported by DepthPredictionsAndRoadSegmentationsVisualization.py for road segmentation.
+7. Update procedure: Navigate to RoadSegmenter directory, run git pull origin main, return to root, then git add RoadSegmenter and git commit.
+8. Alternative update: git submodule update --remote --merge.
+9. Always test the pipeline after updating this submodule with a sample video.
+10. Verify that road segmentation masks appear correctly in the output visualization.
+
+SingleRGBCameraDepthPredictor Submodule Details:
+1. GitHub URL: https://github.com/WhiteMetagross/SingleRGBCameraDepthPredictor.
+2. Local path: SingleRGBCameraDepthPredictor/ directory at repository root.
+3. Functionality: Provides depth estimator and vehicle detector wrapper classes.
+4. DepthEstimator class: Supports VITS, VITB, and VITL backbone variants with GPU CPU device selection.
+5. YOLODetector class: Provides YOLO11 based vehicle detection configured for driving datasets.
+6. Model weights location: Place IDDDYOLO11m.pt at SingleRGBCameraDepthPredictor/data/models/ directory.
+7. Integration: Imported by DepthPredictionsAndRoadSegmentationsVisualization.py for depth and detection.
+8. Update procedure: Navigate to SingleRGBCameraDepthPredictor, run git pull origin main, return to root, then git add and git commit.
+9. Alternative update: git submodule update --remote --merge.
+10. Always verify depth inference and vehicle detection functionality after updating this submodule.
+
+Depth-Anything-V2 Submodule Details:
+1. GitHub URL: https://github.com/DepthAnything/Depth-Anything-V2.git.
+2. Local path: Depth-Anything-V2/ directory at repository root.
+3. Functionality: Core Depth Anything V2 vision transformer based monocular depth estimation model.
+4. Supported variants: VITS for speed, VITB for balance, VITL for maximum accuracy.
+5. Model checkpoints: Automatically downloaded to Python site packages on first inference execution.
+6. Checkpoint location: Alternative pre download to Depth-Anything-V2/checkpoints/ directory.
+7. Integration: Used indirectly through SingleRGBCameraDepthPredictor.models.depth_estimator wrapper.
+8. Update procedure: Navigate to Depth-Anything-V2, run git pull origin main, return to root, then git add and git commit.
+9. Alternative update: git submodule update --remote --merge.
+10. Major upstream updates may require compatibility changes in the wrapper class.
+
+Advanced Submodule Management Commands:
+1. Check current commit hashes: git submodule status.
+2. Display detailed status with branch information: git submodule foreach path describing current ref.
+3. Update all submodules to latest upstream: git submodule update --remote.
+4. Update with auto merge for non conflicting changes: git submodule update --remote --merge.
+5. Update with auto rebase for linear history: git submodule update --remote --rebase.
+6. Clone submodules in parallel for faster initialization: git clone --recursive --jobs=4.
+
+Removing Or Replacing A Submodule:
+1. To remove a submodule, edit .gitmodules and remove the submodule section.
+2. Stage the gitmodules change: git add .gitmodules.
+3. Remove from git index: git rm --cached <submodule_path>.
+4. Delete the directory: rm -rf <submodule_path>.
+5. Commit the removal: git commit -m "Remove submodule".
+6. To add a new submodule: git submodule add -b main <repo_url> <path>.
+
+Handling Submodule Conflicts:
+1. If package version conflicts occur after submodule updates, use pip list to identify conflicts.
+2. Create a unified requirements.txt pinning compatible versions across all submodules.
+3. Install unified requirements: pip install -r requirements.txt.
+4. Document version constraints in the requirements file for future reference.
+5. If major version conflicts cannot be resolved, consider reverting the submodule update.
+
+License And Attribution For Submodules:
+1. RoadSegmenter: Check the repository for license restrictions and follow accordingly.
+2. Verify academic usage permissions for research deployments.
+3. SingleRGBCameraDepthPredictor: Check the repository for license and attribution requirements.
+4. Note specific crediting requirements in publications if applicable.
+5. Depth-Anything-V2: Check for academic restrictions and citation requirements.
+6. If using in publications, cite the associated research papers referenced in the repository.
+7. When distributing this project, include all three upstream repository licenses.
+8. Create an ATTRIBUTION file listing all upstream projects and their respective licenses.
+9. Maintain links to original repositories and version information in all distributions.
